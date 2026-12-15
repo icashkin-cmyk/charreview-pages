@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#f7f1df"/>
+  <rect x="32" y="32" width="1136" height="696" rx="18" fill="#fffdf4" stroke="#b9aa86" stroke-width="4"/>
+  <text x="72" y="122" font-family="sans-serif" font-size="42" fill="#28343a">合成測試白板 Fixture</text>
+  <text x="72" y="204" font-family="sans-serif" font-size="34" fill="#28343a">材料項目：示範管材</text>
+  <text x="72" y="270" font-family="sans-serif" font-size="34" fill="#28343a">規格：SYN-100 × 2M</text>
+  <text x="72" y="336" font-family="sans-serif" font-size="34" fill="#28343a">數量：8 支</text>
+  <text x="72" y="430" font-family="sans-serif" font-size="28" fill="#617078">DE-IDENTIFIED / SYNTHETIC DATA</text>
+  <text x="72" y="486" font-family="sans-serif" font-size="26" fill="#617078">Not a real project record</text>
+  <circle cx="1050" cy="590" r="72" fill="#d9f2ef" stroke="#0b8f87" stroke-width="5"/>
+  <text x="1050" y="600" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#086e6a">TEST</text>
+</svg>

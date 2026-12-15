@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "fixture_status": "SYNTHETIC_DE_IDENTIFIED",
+  "gate_status": "CONTENT_GATE_FAIL",
+  "records": [
+    {
+      "file": "synthetic-board.svg",
+      "image": "photos/synthetic-board.svg",
+      "board_image": "board_photos/synthetic-board.svg",
+      "sha256": "9c26a4c33c2e02e1c096ff9caa4bd029f711f5c6b11b0eb3da912201cfeb762b",
+      "localization": {
+        "method": "synthetic_fixture",
+        "score": 1.0
+      },
+      "regions_status": "SYNTHETIC_ONLY",
+      "field_analysis": {
+        "item": {
+          "winner": "合成測試白板 Fixture",
+          "route_count": 2,
+          "distinct": 1,
+          "character_analysis": {
+            "winner": "合成測試白板 Fixture",
+            "total_chars": 14,
+            "disagreement_chars": 0,
+            "char_disagreement_rate": 0,
+            "details": [
+              {
+                "position": 0,
+                "winner_char": "合",
+                "route_chars": {
+                  "synthetic_a": "合",
+                  "synthetic_b": "合"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "合"
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 1,
+                "winner_char": "成",
+                "route_chars": {
+                  "synthetic_a": "成",
+                  "synthetic_b": "成"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "成"
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 2,
+                "winner_char": "測",
+                "route_chars": {
+                  "synthetic_a": "測",
+                  "synthetic_b": "測"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "測"
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 3,
+                "winner_char": "試",
+                "route_chars": {
+                  "synthetic_a": "試",
+                  "synthetic_b": "試"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "試"
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 4,
+                "winner_char": "白",
+                "route_chars": {
+                  "synthetic_a": "白",
+                  "synthetic_b": "白"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "白"
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 5,
+                "winner_char": "板",
+                "route_chars": {
+                  "synthetic_a": "板",
+                  "synthetic_b": "板"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "板"
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 6,
+                "winner_char": " ",
+                "route_chars": {
+                  "synthetic_a": " ",
+                  "synthetic_b": " "
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  " "
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 7,
+                "winner_char": "F",
+                "route_chars": {
+                  "synthetic_a": "F",
+                  "synthetic_b": "F"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "F"
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 8,
+                "winner_char": "i",
+                "route_chars": {
+                  "synthetic_a": "i",
+                  "synthetic_b": "i"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "i"
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 9,
+                "winner_char": "x",
+                "route_chars": {
+                  "synthetic_a": "x",
+                  "synthetic_b": "x"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "x"
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 10,
+                "winner_char": "t",
+                "route_chars": {
+                  "synthetic_a": "t",
+                  "synthetic_b": "t"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "t"
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 11,
+                "winner_char": "u",
+                "route_chars": {
+                  "synthetic_a": "u",
+                  "synthetic_b": "u"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "u"
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 12,
+                "winner_char": "r",
+                "route_chars": {
+                  "synthetic_a": "r",
+                  "synthetic_b": "r"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "r"
+                ],
+                "status": "AGREE"
+              },
+              {
+                "position": 13,
+                "winner_char": "e",
+                "route_chars": {
+                  "synthetic_a": "e",
+                  "synthetic_b": "e"
+                },
+                "support": 2,
+                "route_count": 2,
+                "distinct_chars": [
+                  "e"
+                ],
+                "status": "AGREE"
+              }
+            ]
+          }
+        }
+      },
+      "characters": [
+        {
+          "field": "item",
+          "position": 0,
+          "winner_char": "合",
+          "route_chars": {
+            "synthetic_a": "合",
+            "synthetic_b": "合"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "合"
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 1,
+          "winner_char": "成",
+          "route_chars": {
+            "synthetic_a": "成",
+            "synthetic_b": "成"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "成"
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 2,
+          "winner_char": "測",
+          "route_chars": {
+            "synthetic_a": "測",
+            "synthetic_b": "測"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "測"
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 3,
+          "winner_char": "試",
+          "route_chars": {
+            "synthetic_a": "試",
+            "synthetic_b": "試"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "試"
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 4,
+          "winner_char": "白",
+          "route_chars": {
+            "synthetic_a": "白",
+            "synthetic_b": "白"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "白"
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 5,
+          "winner_char": "板",
+          "route_chars": {
+            "synthetic_a": "板",
+            "synthetic_b": "板"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "板"
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 6,
+          "winner_char": " ",
+          "route_chars": {
+            "synthetic_a": " ",
+            "synthetic_b": " "
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            " "
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 7,
+          "winner_char": "F",
+          "route_chars": {
+            "synthetic_a": "F",
+            "synthetic_b": "F"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "F"
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 8,
+          "winner_char": "i",
+          "route_chars": {
+            "synthetic_a": "i",
+            "synthetic_b": "i"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "i"
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 9,
+          "winner_char": "x",
+          "route_chars": {
+            "synthetic_a": "x",
+            "synthetic_b": "x"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "x"
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 10,
+          "winner_char": "t",
+          "route_chars": {
+            "synthetic_a": "t",
+            "synthetic_b": "t"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "t"
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 11,
+          "winner_char": "u",
+          "route_chars": {
+            "synthetic_a": "u",
+            "synthetic_b": "u"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "u"
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 12,
+          "winner_char": "r",
+          "route_chars": {
+            "synthetic_a": "r",
+            "synthetic_b": "r"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "r"
+          ],
+          "status": "AGREE"
+        },
+        {
+          "field": "item",
+          "position": 13,
+          "winner_char": "e",
+          "route_chars": {
+            "synthetic_a": "e",
+            "synthetic_b": "e"
+          },
+          "support": 2,
+          "route_count": 2,
+          "distinct_chars": [
+            "e"
+          ],
+          "status": "AGREE"
+        }
+      ]
+    }
+  ]
+}

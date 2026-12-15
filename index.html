@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="工程照片逐字人工校對候選工作台" />
+  <title>逐字人工校對工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102b3a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='36' fill='white'%3E字%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">字</span><div><strong>逐字人工校對</strong><small>工程照片證據工作台</small></div></div>
+    <div class="top-actions"><span class="env-chip">候選版 · 本機保存</span><button id="exportBtn" class="btn btn-primary">匯出校對證據</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div><p class="eyebrow">PHOTO EVIDENCE / CHARACTER REVIEW</p><h1>一個字一個核對，讓 OCR 草稿回到照片證據</h1><p class="hero-copy">逐字查看五路 OCR 候選，對照原始工程照片，選擇正確字、手動修正，或如實標記照片看不清。</p></div>
+      <div class="gate-lock"><span class="lock-dot"></span><div><strong>CONTENT_GATE_FAIL</strong><small>人工確認未完成 · 正式查驗與發布已鎖定</small></div></div>
+    </section>
+
+    <section class="metrics" id="metrics"></section>
+
+    <section class="workspace">
+      <aside class="queue-panel panel">
+        <div class="panel-heading"><div><span class="section-kicker">01 / BATCH</span><h2>照片批次</h2></div><span id="recordCount" class="count-badge">—</span></div>
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="搜尋檔名或欄位" /></label>
+        <div id="recordList" class="record-list"></div>
+        <div class="privacy-note"><strong>證據界線</strong><p>原始 OCR 不會被覆蓋。人工修正只保存為新紀錄，真實錯誤率仍以人工確認為準。</p></div>
+      </aside>
+
+      <section class="evidence-panel panel">
+        <div class="evidence-head"><div><span class="section-kicker">02 / EVIDENCE</span><h2 id="photoTitle">載入照片中…</h2><p id="photoMeta" class="muted"></p></div><div class="photo-actions"><button id="viewBoard" class="view-btn active">白板</button><button id="viewOriginal" class="view-btn">原圖</button><button id="zoomOut" class="icon-btn">−</button><span id="zoomLabel">100%</span><button id="zoomIn" class="icon-btn">＋</button><button id="resetZoom" class="text-btn">重設</button></div></div>
+        <div class="annotation-tools"><span class="muted">輪廓僅供輔助，不會改寫原圖或送回 OCR</span><button id="penBlue" class="tool-btn active">藍筆</button><button id="penBlack" class="tool-btn">黑筆</button><button id="clearInk" class="tool-btn">清除輪廓</button></div>
+        <div class="photo-stage"><div id="photoViewport" class="photo-viewport"><img id="photo" alt="白板裁切顯示圖" /><canvas id="annotationCanvas" aria-label="人工輪廓標註層"></canvas></div></div>
+        <div id="photoFooter" class="photo-footer"></div>
+      </section>
+
+      <section class="review-panel panel">
+        <div class="review-head"><div><span class="section-kicker">03 / CHARACTER REVIEW</span><h2>逐字核對</h2><p class="muted">點選候選字或輸入人工確認值；每個字元都會保存位置與時間。</p></div><span class="review-lock">LOCKED UNTIL REVIEW</span></div>
+        <div class="field-tabs" id="fieldTabs"></div>
+        <div class="review-toolbar"><div class="filter-pills"><button class="pill active" data-filter="review">只看待確認</button><button class="pill" data-filter="all">顯示全部</button></div><span id="fieldStats" class="muted"></span></div>
+        <div id="characterList" class="character-list"></div>
+        <section class="catalog-panel" aria-label="材料候選參考庫"><div class="catalog-head"><div><span class="section-kicker">REFERENCE CATALOG</span><h3>最接近材料候選</h3></div><span class="reference-only">僅供參考，不等於照片真值</span></div><p id="catalogNotice" class="muted">先選取待確認字元，再查看材料候選。</p><div id="catalogCandidates" class="catalog-candidates"></div></section>
+      </section>
+    </section>
+
+    <section class="audit-panel panel">
+      <div class="panel-heading"><div><span class="section-kicker">04 / AUDIT TRAIL</span><h2>校對紀錄與 Gate</h2></div><span class="status-badge blocked">BLOCKED</span></div>
+      <div class="audit-grid"><div><span class="label">目前批次</span><strong id="auditBatch">—</strong></div><div><span class="label">人工已處理</span><strong id="auditProgress">—</strong></div><div><span class="label">仍待確認</span><strong id="auditPending">—</strong></div><div><span class="label">正式錯誤率</span><strong>UNKNOWN</strong></div></div>
+      <div class="gate-message"><span class="gate-icon">!</span><div><strong>正式輸出尚未解鎖</strong><p>只有逐字確認、照片看不清或照片未出現等狀態全部留下證據後，才能進入下一個人工 Gate；本候選版不會自行升格 PASS。</p></div></div>
+      <div class="audit-actions"><button id="clearBtn" class="btn btn-quiet">清除本機校對草稿</button><span id="saveStatus" class="muted">尚未修改</span></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

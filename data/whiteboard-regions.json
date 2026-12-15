@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "fixture_status": "SYNTHETIC_DE_IDENTIFIED",
+  "regions": [
+    {
+      "file": "synthetic-board.svg",
+      "original_image": "photos/synthetic-board.svg",
+      "board_image": "board_photos/synthetic-board.svg",
+      "region_status": "SYNTHETIC_ONLY",
+      "character_bbox_status": "NOT_APPLICABLE",
+      "source": "synthetic_fixture"
+    }
+  ]
+}
