@@ -10,6 +10,7 @@ const AI_MODEL = 'gemini-3.5-flash-lite';
 const AI_TIMEOUT_MS = 90000;
 const STORE_NAMES = ['jobs', 'photos', 'ocr_records', 'ai_records', 'review_sessions', 'review_cells', 'correction_records', 'artifacts'];
 const state = { db: null, job: null, photos: [], selectedPhotoId: null, ocr: new Map(), ai: new Map(), reviews: new Map(), busy: false, aiBusy: false };
+let bootReady = Promise.resolve();
 const $ = (s) => document.querySelector(s);
 const now = () => new Date().toISOString();
 const uid = (prefix) => `${prefix}_${crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random().toString(36).slice(2)}`}`;
@@ -40,6 +41,7 @@ function hasAiDraftOutput() { return [...state.ai.values()].some((record) => rec
 function draftOnlyExport() { return hasAiDraftOutput() && state.reviews.size === 0; }
 async function uploadFiles(files) {
   if (!files.length) return;
+  await bootReady;
   state.job = null; state.photos = []; state.ocr.clear(); state.ai.clear(); state.reviews.clear(); state.selectedPhotoId = null;
   await ensureJob();
   for (let i = 0; i < files.length; i++) {
@@ -147,4 +149,4 @@ async function boot() {
     render();
   } catch (e) { $('#persistStatus').textContent = 'INDEXEDDB_ERROR'; toast(`初始化失敗：${e.message}`); }
 }
-$('#photoInput').onchange = (e) => uploadFiles([...e.target.files]); $('#ocrBtn').onclick = runOCR; $('#aiRunBtn').onclick = () => runAiDraft(); $('#saveReviewBtn').onclick = saveReview; $('#txtBtn').onclick = exportTxt; $('#xlsxBtn').onclick = () => exportXlsx().catch((e) => toast(`XLSX 失敗：${e.message}`)); $('#pdfBtn').onclick = () => exportPdf().catch((e) => toast(`PDF 失敗：${e.message}`)); $('#sampleBtn').onclick = () => loadSample().catch((e) => toast(`fixture 失敗：${e.message}`)); $('#clearJobBtn').onclick = clearCurrent; boot();
+$('#photoInput').onchange = (e) => uploadFiles([...e.target.files]); $('#ocrBtn').onclick = runOCR; $('#aiRunBtn').onclick = () => runAiDraft(); $('#saveReviewBtn').onclick = saveReview; $('#txtBtn').onclick = exportTxt; $('#xlsxBtn').onclick = () => exportXlsx().catch((e) => toast(`XLSX 失敗：${e.message}`)); $('#pdfBtn').onclick = () => exportPdf().catch((e) => toast(`PDF 失敗：${e.message}`)); $('#sampleBtn').onclick = () => loadSample().catch((e) => toast(`fixture 失敗：${e.message}`)); $('#clearJobBtn').onclick = clearCurrent; bootReady = boot();
