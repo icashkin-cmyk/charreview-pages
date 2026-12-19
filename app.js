@@ -28,7 +28,7 @@ async function openDB() {
   });
 }
 async function put(store, value) { const tx = state.db.transaction(store, 'readwrite'); tx.objectStore(store).put(value); await txPromise(tx); return value; }
-async function getAll(store) { const tx = state.db.transaction(store, 'readonly'); const result = await requestPromise(tx.objectStore(store).getAll()); await txPromise(tx); return result; }
+async function getAll(store) { return new Promise((resolve, reject) => { const tx = state.db.transaction(store, 'readonly'); const request = tx.objectStore(store).getAll(); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error || new Error('IndexedDB transaction aborted')); }); }
 async function clearStore(store) { const tx = state.db.transaction(store, 'readwrite'); tx.objectStore(store).clear(); await txPromise(tx); }
 async function sha256(blob) { const digest = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()); return [...new Uint8Array(digest)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
 function readImageMeta(blob) { return new Promise((resolve) => { const url = URL.createObjectURL(blob); const img = new Image(); img.onload = () => { resolve({ width: img.naturalWidth, height: img.naturalHeight }); URL.revokeObjectURL(url); }; img.onerror = () => { resolve({ width: null, height: null }); URL.revokeObjectURL(url); }; img.src = url; }); }
