@@ -195,3 +195,24 @@ git push origin migration/charreview-formal-v0.2.0
 3. 讀回遠端 HEAD。
 4. 依 DEP-01～DEP-08 與 E2E-A～E2E-G 執行公開頁面驗收。
 5. 在所有必要驗收 PASS 前，不停用 Manus SOURCE，不宣稱正式採用。
+
+## v0.2.1 AI-first 流程決策追加
+
+### 決策紀錄
+
+- 決策時間：2026-12-19 Asia/Taipei
+- 授權者：MIKO
+- 採用方案：A
+- 決策：上傳照片後先執行 Cloudflare Worker／`gemini-3.5-flash-lite` AI；若回傳 `AI_DRAFT`，可立即產生帶有 `_AI草稿` 標記的 TXT／XLSX／PDF；正式 XLSX 仍需人工確認。
+- AI 失敗、逾時、被拒絕或回傳 `AI_REVIEW_REQUIRED` 時，才啟用一般 OCR、逐字核對與人工確認出口。
+- 不變更：原始照片、SHA-256、OCR_RAW、`ai_records`、Correction Record、修改歷史、匯出紀錄與既有正式 XLSX 工作表。
+- 可逆性：移除本輪 AI-first gating 與草稿檔名邏輯即可回復原流程；原始 v0.2.0 Commit 保留，不覆寫歷史。
+
+### 新增驗收條件
+
+- AI 未執行時，一般 OCR 不作為第一步；UI 應優先要求執行 AI。
+- `AI_DRAFT` 可啟用 AI 草稿 TXT／XLSX／PDF，檔名必須包含 `_AI草稿`。
+- AI 草稿輸出不得被命名為正式材料自主檢查 XLSX。
+- AI 草稿 XLSX 必須保留 `AI視覺草稿` 工作表，且人工確認欄位不得被 AI 直接填入。
+- AI 成功後一般 OCR 不應覆蓋 AI-first 流程；只有 AI 非 `AI_DRAFT` 時才顯示一般 OCR／人工確認出口。
+- 正式 XLSX 仍須有人工確認或既有 Correction Record，並使用原正式檔名。
